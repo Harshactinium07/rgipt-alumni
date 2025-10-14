@@ -1,0 +1,225 @@
+:root {
+  --blue: #004B8D;
+  --orange: #F47C20;
+  --turquoise: #0099A8;
+  --navy: #223243;
+  --white: #fff;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: var(--navy);
+  background: var(--white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* HEADER */
+.site-header {
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav a {
+  margin-left: 18px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 600;
+}
+.nav a:hover { color: var(--blue); }
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: center;
+  margin-top: 30px;
+}
+.hero-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: zoom 8s ease-in-out infinite alternate;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.1);
+}
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+.hero-text { margin-top: 15px; }
+.hero-text h1 { font-size: 30px; margin: 0 0 8px; }
+.hero-text p { opacity: 0.75; }
+.btn {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(244,124,32,0.3);
+}
+.btn-secondary {
+  background: var(--navy);
+}
+.turquoise-box {
+  background: var(--turquoise);
+  color: white;
+  padding: 20px;
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* FACTS */
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-6px); }
+.fact .stat {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* NEWS */
+.news-wrap {
+  overflow: hidden;
+  position: relative;
+}
+.news-track {
+  display: flex;
+  gap: 16px;
+  transition: transform 0.02s linear;
+}
+.news-card {
+  min-width: 360px;
+  max-width: 400px;
+}
+.news-card img {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.news-body {
+  padding: 10px;
+}
+.news-body h3 { margin: 0 0 6px; color: var(--navy); }
+.news-body p { opacity: 0.85; margin: 0 0 8px; }
+.link {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* VIDEO */
+.video-wrap iframe {
+  border-radius: var(--radius);
+}
+.video-caption {
+  padding: 10px;
+  opacity: 0.8;
+}
+
+/* FOOTER */
+.site-footer {
+  background: var(--blue);
+  color: white;
+  padding: 30px 0;
+  margin-top: 40px;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.footer-left address {
+  font-style: normal;
+  line-height: 1.5;
+}
+.socials {
+  display: flex;
+  gap: 10px;
+}
+.social {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.social:hover { background: rgba(255,255,255,0.2); }
+
+/* SCROLL ANIMATION */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.animate-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-right {
+    margin-top: 20px;
+  }
+  .nav { display: none; }
+}
