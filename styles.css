@@ -16,9 +16,9 @@ body {
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px 12px; /* reduced x-axis padding */
 }
 
 /* HEADER */
@@ -137,6 +137,8 @@ body {
 .news-wrap {
   overflow: hidden;
   position: relative;
+  margin-left: -12px;  /* extend slider horizontally, reducing side margin */
+  margin-right: -12px;
 }
 .news-track {
   display: flex;
@@ -144,8 +146,8 @@ body {
   transition: transform 0.02s linear;
 }
 .news-card {
-  min-width: 360px;
-  max-width: 400px;
+  min-width: clamp(340px, 80vw, 520px); /* responsive, wider slider cards */
+  max-width: 520px;
 }
 .news-card img {
   width: 100%;
