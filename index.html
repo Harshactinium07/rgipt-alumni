@@ -102,11 +102,12 @@
 
   <!-- NEWS -->
   <section class="news container">
-    <h2 class="section-title">News & Updates</h2>
-    <div class="news-wrap">
+    <h2 class="section-title">Latest News & Updates</h2>
+    <p class="section-subtitle">Stay informed with alumni achievements, institute announcements, and upcoming events.</p>
+    <div class="news-wrap" id="newsWrap">
       <div class="news-track" id="newsTrack">
         <article class="news-card card animate-on-scroll">
-          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80" alt="Startup fundraising">
           <div class="news-body">
             <h3>Alumni Startup Success</h3>
             <p>Alumni-founded startup raises ₹2 crore in seed funding to revolutionize clean energy.</p>
@@ -115,7 +116,7 @@
         </article>
 
         <article class="news-card card animate-on-scroll">
-          <img src="https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1492538368677-f6e0afe31dcc?auto=format&fit=crop&w=900&q=80" alt="Alumni meetup">
           <div class="news-body">
             <h3>Annual Alumni Meetup</h3>
             <p>RGIPT hosted its largest reunion yet with over 800 attendees from across the world.</p>
@@ -124,13 +125,61 @@
         </article>
 
         <article class="news-card card animate-on-scroll">
-          <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=900&q=80" alt="">
+          <img src="https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=900&q=80" alt="Research collaboration">
           <div class="news-body">
-            <h3>Industry-Academia Collaboration</h3>
+            <h3>Industry–Academia Collaboration</h3>
             <p>New research partnership between RGIPT and global petroleum leaders.</p>
             <a href="#" class="link">Read more →</a>
           </div>
         </article>
+
+        <article class="news-card card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="Lecture series">
+          <div class="news-body">
+            <h3>Distinguished Lecture Series</h3>
+            <p>Renowned alumni deliver talks on energy transition and sustainability.</p>
+            <a href="#" class="link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="news-card card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80" alt="Campus ranking">
+          <div class="news-body">
+            <h3>RGIPT Ranked for Research</h3>
+            <p>Institute recognized among top Indian institutions for impactful research output.</p>
+            <a href="#" class="link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="news-card card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1461344577544-4e5dc9487184?auto=format&fit=crop&w=900&q=80" alt="Handshake partnership">
+          <div class="news-body">
+            <h3>Scholarship Drive Launched</h3>
+            <p>Alumni contribution enables new need-based scholarships for meritorious students.</p>
+            <a href="#" class="link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="news-card card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1581091215367-59d153871b86?auto=format&fit=crop&w=900&q=80" alt="Innovation lab">
+          <div class="news-body">
+            <h3>Incubation Center Milestone</h3>
+            <p>Five startups graduate from the RGIPT incubation program with market-ready pilots.</p>
+            <a href="#" class="link">Read more →</a>
+          </div>
+        </article>
+
+        <article class="news-card card animate-on-scroll">
+          <img src="https://images.unsplash.com/photo-1454165205744-3b78555e5572?auto=format&fit=crop&w=900&q=80" alt="Placement analytics">
+          <div class="news-body">
+            <h3>Placement Highlights</h3>
+            <p>Record internship and placement offers across energy majors and tech firms.</p>
+            <a href="#" class="link">Read more →</a>
+          </div>
+        </article>
+      </div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="chevron">‹</span><span class="chevron">‹</span>
       </div>
     </div>
   </section>
@@ -202,16 +251,111 @@
       counterObs.observe(stat);
     });
 
-    const track = document.getElementById('newsTrack');
-    let scrollAmount = 0;
-    const speed = 0.4;
-    function autoScroll() {
-      scrollAmount += speed;
-      if (scrollAmount >= track.scrollWidth / 1.8) scrollAmount = 0;
-      track.style.transform = `translateX(-${scrollAmount}px)`;
-      requestAnimationFrame(autoScroll);
+    // News carousel: infinite auto-scroll with hover pause and drag/wheel/touch controls
+    function initNewsCarousel() {
+      const wrap = document.getElementById('newsWrap');
+      const track = document.getElementById('newsTrack');
+      if (!wrap || !track) return;
+
+      // Duplicate items once to enable seamless looping
+      const originals = Array.from(track.children);
+      originals.forEach((node) => {
+        const clone = node.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.clone = 'true';
+        track.appendChild(clone);
+      });
+
+      let offsetX = 0;
+      let baseSpeed = 0.6; // px per frame
+      let isHovering = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartOffset = 0;
+      let originalWidth = 0;
+
+      function measure() {
+        // After duplication, original width equals half of total scrollWidth
+        originalWidth = track.scrollWidth / 2;
+      }
+
+      function wrapOffset() {
+        if (originalWidth <= 0) return;
+        // Keep offset in [0, originalWidth)
+        if (offsetX >= originalWidth) offsetX -= originalWidth;
+        if (offsetX < 0) offsetX += originalWidth;
+      }
+
+      function render() {
+        track.style.transform = `translateX(${-offsetX}px)`;
+      }
+
+      function tick() {
+        if (!isHovering && !isDragging) {
+          offsetX += baseSpeed;
+          wrapOffset();
+          render();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Hover pause
+      wrap.addEventListener('mouseenter', () => { isHovering = true; });
+      wrap.addEventListener('mouseleave', () => { isHovering = false; });
+
+      // Wheel to scroll horizontally
+      wrap.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        offsetX += delta;
+        wrapOffset();
+        render();
+      }, { passive: false });
+
+      // Drag / touch via pointer events
+      wrap.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        wrap.classList.add('dragging');
+        dragStartX = e.clientX;
+        dragStartOffset = offsetX;
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        offsetX = dragStartOffset - dx;
+        wrapOffset();
+        render();
+      });
+      wrap.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        wrap.classList.remove('dragging');
+        wrap.releasePointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointercancel', () => {
+        isDragging = false;
+        wrap.classList.remove('dragging');
+      });
+
+      // Recalculate on resize
+      let resizeT;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(() => {
+          const progress = originalWidth ? (offsetX / originalWidth) : 0;
+          measure();
+          offsetX = originalWidth * progress;
+          wrapOffset();
+          render();
+        }, 100);
+      });
+
+      measure();
+      render();
+      tick();
     }
-    window.addEventListener('load', autoScroll);
+
+    window.addEventListener('load', initNewsCarousel);
   </script>
 </body>
 </html>

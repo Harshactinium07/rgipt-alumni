@@ -111,8 +111,12 @@ body {
 .section-title {
   font-size: 22px;
   font-weight: 700;
-  color: var(--navy);
+  color: var(--blue);
   margin-bottom: 10px;
+}
+.section-subtitle {
+  margin: 0 0 14px;
+  color: rgba(34,50,67,0.85);
 }
 .facts-grid {
   display: grid;
@@ -134,35 +138,47 @@ body {
 }
 
 /* NEWS */
-.news-wrap {
-  overflow: hidden;
-  position: relative;
-}
+.news-wrap { overflow: hidden; position: relative; user-select: none; cursor: grab; }
+.news-wrap.dragging { cursor: grabbing; }
 .news-track {
   display: flex;
   gap: 16px;
   transition: transform 0.02s linear;
 }
-.news-card {
-  min-width: 360px;
-  max-width: 400px;
-}
+.news-card { min-width: 360px; max-width: 400px; background: #F5F5F5; }
 .news-card img {
   width: 100%;
   height: 180px;
   border-radius: 12px;
   object-fit: cover;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
 }
 .news-body {
   padding: 10px;
 }
-.news-body h3 { margin: 0 0 6px; color: var(--navy); }
+.news-body h3 { margin: 0 0 6px; color: var(--blue); font-weight: 700; }
 .news-body p { opacity: 0.85; margin: 0 0 8px; }
 .link {
-  color: var(--blue);
+  color: var(--turquoise);
   text-decoration: none;
   font-weight: 600;
 }
+.news-card:hover { transform: translateY(-6px) scale(1.01); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  color: var(--blue);
+  opacity: 0.5;
+  display: flex;
+  gap: 2px;
+  pointer-events: none;
+}
+.chevron { display: inline-block; transform: rotate(180deg); animation: breathe 1.6s ease-in-out infinite; }
+.chevron:nth-child(2) { animation-delay: 0.25s; }
+@keyframes breathe { from { transform: translateX(0) rotate(180deg); } to { transform: translateX(-6px) rotate(180deg); } }
 
 /* VIDEO */
 .video-wrap iframe {
@@ -222,4 +238,14 @@ body {
     margin-top: 20px;
   }
   .nav { display: none; }
+}
+
+@media (max-width: 1200px) {
+  .news-card { min-width: calc((100% - 2 * 16px) / 3); }
+}
+@media (max-width: 900px) {
+  .news-card { min-width: calc((100% - 1 * 16px) / 2); }
+}
+@media (max-width: 600px) {
+  .news-card { min-width: 100%; }
 }
