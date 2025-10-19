@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RGIPT Alumni Events</title>
+  <meta name="description" content="Reconnect. Relive. Celebrate – RGIPT Alumni Events" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./events.css" />
+  <noscript>
+    <style>
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .carousel [data-carousel="prev"], .carousel [data-carousel="next"] { display: inline-flex !important; }
+    </style>
+  </noscript>
+  <script defer src="./events.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="#home" class="brand" aria-label="RGIPT Alumni Home">
+        <span class="brand-mark" aria-hidden="true">RGIPT</span>
+        <span class="brand-text">Alumni</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <ul id="nav-menu" class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Intro -->
+    <section id="home" class="hero reveal" aria-label="Intro">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Reconnect. Relive. Celebrate – RGIPT Alumni Events</h1>
+          <p>Join the RGIPT alumni community for reunions, meetups, and knowledge sessions. Stay connected and celebrate our shared legacy.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#events">Register for Next Event</a>
+            <a class="btn btn-outline" href="#past">View Past Highlights</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section id="events" class="section reveal" aria-labelledby="upcoming-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="upcoming-title">Upcoming Events</h2>
+          <p class="section-sub">Be the first to know and reserve your spot.</p>
+        </div>
+        <div class="countdown" aria-live="polite">
+          <div class="clock">
+            <div class="time"><span id="dd">0</span><small>Days</small></div>
+            <div class="time"><span id="hh">0</span><small>Hours</small></div>
+            <div class="time"><span id="mm">0</span><small>Minutes</small></div>
+            <div class="time"><span id="ss">0</span><small>Seconds</small></div>
+          </div>
+          <div class="next-event-label">Next: <span id="next-event-name">RGIPT Global Alumni Meet 2025</span></div>
+        </div>
+
+        <div id="upcoming-slider" class="carousel" data-autoplay="true" data-interval="5000" data-slides-default="1" data-slides-768="2" data-slides-1024="3">
+          <div class="viewport">
+            <div class="track">
+              <!-- Event Card 1 -->
+              <article class="slide event-card" data-title="RGIPT Global Alumni Meet 2025">
+                <div class="card-media">
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23004B8D'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Poppins' font-size='28'>Global Alumni Meet</text></svg>" alt="Global Alumni Meet" />
+                </div>
+                <div class="card-body">
+                  <h3>Global Alumni Meet 2025</h3>
+                  <p class="meta">20 Dec 2025 • 10:00 AM • RGIPT, Jais</p>
+                  <p class="desc">A day of reconnection, keynotes, and celebrations with fellow alumni.</p>
+                  <button class="btn btn-primary register-btn" data-event="Global Alumni Meet 2025">Register</button>
+                </div>
+              </article>
+              <!-- Event Card 2 -->
+              <article class="slide event-card" data-title="Alumni Industry Roundtable">
+                <div class="card-media">
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2239'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Poppins' font-size='28'>Industry Roundtable</text></svg>" alt="Industry Roundtable" />
+                </div>
+                <div class="card-body">
+                  <h3>Alumni Industry Roundtable</h3>
+                  <p class="meta">18 Jan 2026 • 6:00 PM • Virtual</p>
+                  <p class="desc">Leaders across energy and tech discuss trends and opportunities.</p>
+                  <button class="btn btn-primary register-btn" data-event="Alumni Industry Roundtable">Register</button>
+                </div>
+              </article>
+              <!-- Event Card 3 -->
+              <article class="slide event-card" data-title="Regional Chapter Meetup - Mumbai">
+                <div class="card-media">
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23F5F5F5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23004B8D' font-family='Poppins' font-size='28'>Mumbai Meetup</text></svg>" alt="Mumbai Chapter Meetup" />
+                </div>
+                <div class="card-body">
+                  <h3>Regional Chapter Meetup — Mumbai</h3>
+                  <p class="meta">10 Feb 2026 • 5:30 PM • Bandra</p>
+                  <p class="desc">Casual networking and updates from the Alumni Office.</p>
+                  <button class="btn btn-primary register-btn" data-event="Regional Chapter Meetup — Mumbai">Register</button>
+                </div>
+              </article>
+              <!-- Event Card 4 -->
+              <article class="slide event-card" data-title="Research & Innovation Webinar">
+                <div class="card-media">
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23004B8D'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Poppins' font-size='28'>R&I Webinar</text></svg>" alt="Research & Innovation Webinar" />
+                </div>
+                <div class="card-body">
+                  <h3>Research &amp; Innovation Webinar</h3>
+                  <p class="meta">15 Mar 2026 • 7:00 PM • Online</p>
+                  <p class="desc">Showcasing cutting-edge research from RGIPT faculty and alumni.</p>
+                  <button class="btn btn-primary register-btn" data-event="Research & Innovation Webinar">Register</button>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="carousel-btn" data-carousel="prev" aria-label="Previous">&#10094;</button>
+            <button class="carousel-btn" data-carousel="next" aria-label="Next">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Past Events & Highlights -->
+    <section id="past" class="section reveal" aria-labelledby="past-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="past-title">Past Events &amp; Highlights</h2>
+          <p class="section-sub">Catch a glimpse of memories and milestones.</p>
+        </div>
+
+        <div class="filters" role="region" aria-label="Filter Past Events">
+          <div class="filter-group">
+            <label for="filter-year">Year</label>
+            <select id="filter-year">
+              <option value="all">All</option>
+              <option>2026</option>
+              <option>2025</option>
+              <option>2024</option>
+              <option>2023</option>
+              <option>2022</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-type">Type</label>
+            <select id="filter-type">
+              <option value="all">All</option>
+              <option value="meet">Meet</option>
+              <option value="webinar">Webinar</option>
+              <option value="reunion">Reunion</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="filter-search">Search</label>
+            <input id="filter-search" type="search" placeholder="Search by title or venue" />
+          </div>
+        </div>
+
+        <div class="past-grid" id="past-grid">
+          <!-- Past Event Card 1 -->
+          <article class="past-card" data-year="2025" data-type="reunion">
+            <div class="card-media">
+              <img alt="Silver Jubilee Reunion" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23e6eef6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23004B8D' font-family='Poppins' font-size='24'>Silver Jubilee Reunion</text></svg>" />
+              <div class="overlay"><span>View Memories</span></div>
+            </div>
+            <div class="card-body">
+              <h3>Silver Jubilee Reunion</h3>
+              <p class="meta">Aug 2025 • RGIPT, Jais</p>
+            </div>
+          </article>
+          <!-- Past Event Card 2 -->
+          <article class="past-card" data-year="2024" data-type="webinar">
+            <div class="card-media">
+              <img alt="Energy Transition Webinar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23004B8D'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Poppins' font-size='24'>Energy Transition</text></svg>" />
+              <div class="overlay"><span>Photos / Video</span></div>
+            </div>
+            <div class="card-body">
+              <h3>Energy Transition Webinar</h3>
+              <p class="meta">Nov 2024 • Online</p>
+            </div>
+          </article>
+          <!-- Past Event Card 3 -->
+          <article class="past-card" data-year="2023" data-type="meet">
+            <div class="card-media">
+              <img alt="Delhi Chapter Meet" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2239'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Poppins' font-size='24'>Delhi Chapter Meet</text></svg>" />
+              <div class="overlay"><span>View Memories</span></div>
+            </div>
+            <div class="card-body">
+              <h3>Delhi Chapter Meet</h3>
+              <p class="meta">May 2023 • India Habitat Centre</p>
+            </div>
+          </article>
+          <!-- Past Event Card 4 -->
+          <article class="past-card" data-year="2022" data-type="meet">
+            <div class="card-media">
+              <img alt="Bengaluru Tech Talks" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23F5F5F5'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23004B8D' font-family='Poppins' font-size='24'>Bengaluru Tech Talks</text></svg>" />
+              <div class="overlay"><span>Photos / Video</span></div>
+            </div>
+            <div class="card-body">
+              <h3>Bengaluru Tech Talks</h3>
+              <p class="meta">Sep 2022 • Koramangala</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback / Testimonials -->
+    <section id="feedback" class="section reveal" aria-labelledby="feedback-title">
+      <div class="container two-col">
+        <div class="col left">
+          <div class="section-head small">
+            <h2 id="feedback-title">Share Your Experience</h2>
+            <p class="section-sub">Your feedback helps us craft better reunions.</p>
+          </div>
+          <form id="feedback-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="fb-name">Name</label>
+                <input id="fb-name" name="name" type="text" required />
+              </div>
+              <div class="field">
+                <label for="fb-batch">Batch / Dept</label>
+                <input id="fb-batch" name="batch" type="text" placeholder="e.g., 2014, Chemical" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fb-email">Email</label>
+                <input id="fb-email" name="email" type="email" required />
+              </div>
+              <div class="field rating-field">
+                <span>Rating</span>
+                <div class="stars" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="star" aria-label="1 star" data-value="1">★</button>
+                  <button type="button" class="star" aria-label="2 stars" data-value="2">★</button>
+                  <button type="button" class="star" aria-label="3 stars" data-value="3">★</button>
+                  <button type="button" class="star" aria-label="4 stars" data-value="4">★</button>
+                  <button type="button" class="star" aria-label="5 stars" data-value="5">★</button>
+                </div>
+                <input type="hidden" id="fb-rating" name="rating" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fb-message">Message</label>
+              <textarea id="fb-message" name="message" rows="4" required></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Submit Feedback</button>
+            </div>
+            <p id="fb-success" class="form-success" role="status" aria-live="polite" hidden>Thank you! Your feedback has been recorded.</p>
+          </form>
+        </div>
+
+        <div class="col right">
+          <div class="section-head small">
+            <h3>Alumni Testimonials</h3>
+          </div>
+          <div id="testimonials-slider" class="carousel testimonials" data-autoplay="true" data-interval="6000" data-slides-default="1">
+            <div class="viewport">
+              <div class="track">
+                <figure class="slide testimonial">
+                  <img class="avatar" alt="Priya, Class of 2012" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><circle cx='80' cy='80' r='80' fill='%23004B8D'/></svg>" />
+                  <blockquote>“Every alumni meet strengthens our bond with RGIPT and opens new doors.”</blockquote>
+                  <figcaption>Priya • Class of 2012</figcaption>
+                </figure>
+                <figure class="slide testimonial">
+                  <img class="avatar" alt="Rahul, Class of 2016" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><circle cx='80' cy='80' r='80' fill='%230b2239'/></svg>" />
+                  <blockquote>“Fantastic curation of speakers and a warm sense of community.”</blockquote>
+                  <figcaption>Rahul • Class of 2016</figcaption>
+                </figure>
+                <figure class="slide testimonial">
+                  <img class="avatar" alt="Meera, Class of 2010" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><circle cx='80' cy='80' r='80' fill='%23F5F5F5'/></svg>" />
+                  <blockquote>“The memories we make at reunions are priceless.”</blockquote>
+                  <figcaption>Meera • Class of 2010</figcaption>
+                </figure>
+              </div>
+            </div>
+            <div class="controls">
+              <button class="carousel-btn" data-carousel="prev" aria-label="Previous">&#10094;</button>
+              <button class="carousel-btn" data-carousel="next" aria-label="Next">&#10095;</button>
+            </div>
+            <div class="dots" aria-label="Testimonial navigation" role="tablist"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery / Highlights Carousel -->
+    <section id="gallery" class="section reveal" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="gallery-title">Highlights Gallery</h2>
+          <p class="section-sub">Snapshots from recent alumni events.</p>
+        </div>
+        <div id="gallery-slider" class="carousel" data-autoplay="true" data-interval="4000" data-slides-default="1" data-slides-768="2" data-slides-1024="3">
+          <div class="viewport">
+            <div class="track">
+              <div class="slide photo"><img alt="Gallery image 1" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23004B8D'/><stop offset='1' stop-color='%230b2239'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/></svg>" /></div>
+              <div class="slide photo"><img alt="Gallery image 2" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23F5F5F5'/></svg>" /></div>
+              <div class="slide photo"><img alt="Gallery image 3" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%23004B8D'/></svg>" /></div>
+              <div class="slide photo"><img alt="Gallery image 4" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='500'><rect width='100%' height='100%' fill='%230b2239'/></svg>" /></div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="carousel-btn" data-carousel="prev" aria-label="Previous">&#10094;</button>
+            <button class="carousel-btn" data-carousel="next" aria-label="Next">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Timeline -->
+    <section id="timeline" class="section reveal" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="timeline-title">Event Timeline</h2>
+          <p class="section-sub">Milestones from the RGIPT alumni community.</p>
+        </div>
+        <ol class="v-timeline">
+          <li class="t-item">
+            <div class="t-year">2026</div>
+            <div class="t-card">
+              <h4>Industry Roundtable Series</h4>
+              <p>Quarterly roundtables across sectors featuring alumni leaders.</p>
+            </div>
+          </li>
+          <li class="t-item">
+            <div class="t-year">2025</div>
+            <div class="t-card">
+              <h4>Global Alumni Meet</h4>
+              <p>Flagship congregation at RGIPT campus with 1000+ attendees.</p>
+            </div>
+          </li>
+          <li class="t-item">
+            <div class="t-year">2024</div>
+            <div class="t-card">
+              <h4>Webinar Series</h4>
+              <p>Monthly webinars on energy transition and technology.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Map of Alumni Chapters -->
+    <section id="chapters" class="section reveal" aria-labelledby="chapters-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="chapters-title">Alumni Chapters</h2>
+          <p class="section-sub">Explore alumni chapters around the world.</p>
+        </div>
+        <div class="map" role="img" aria-label="Map with alumni chapter locations">
+          <!-- Pins positioned via inline styles (percentages) -->
+          <button class="pin" style="top: 42%; left: 28%;" aria-label="Delhi, India" data-label="Delhi, India"></button>
+          <button class="pin" style="top: 46%; left: 21%;" aria-label="Mumbai, India" data-label="Mumbai, India"></button>
+          <button class="pin" style="top: 50%; left: 18%;" aria-label="Bengaluru, India" data-label="Bengaluru, India"></button>
+          <button class="pin" style="top: 30%; left: 52%;" aria-label="London, UK" data-label="London, UK"></button>
+          <button class="pin" style="top: 38%; left: 65%;" aria-label="Singapore" data-label="Singapore"></button>
+          <div class="tooltip" id="map-tooltip" role="status" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-mark">RGIPT</div>
+        <div>
+          <strong>Alumni Office</strong>
+          <p>Rajiv Gandhi Institute of Petroleum Technology (RGIPT)<br/> Jais, Amethi, Uttar Pradesh, India</p>
+        </div>
+      </div>
+      <address class="footer-contact">
+        <p>Email: <a href="mailto:alumni@rgipt.ac.in">alumni@rgipt.ac.in</a></p>
+        <p>Phone: <a href="tel:+911234567890">+91 12345 67890</a></p>
+        <div class="social">
+          <a href="#" aria-label="Facebook" class="social-icon" title="Facebook">&#x1F426;</a>
+          <a href="#" aria-label="LinkedIn" class="social-icon" title="LinkedIn">in</a>
+          <a href="#" aria-label="X/Twitter" class="social-icon" title="Twitter">t</a>
+        </div>
+      </address>
+    </div>
+    <div class="container copyright">
+      <small>&copy; <span id="year"></span> RGIPT Alumni. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Modal Registration Form -->
+  <div id="register-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="reg-title" aria-modal="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" aria-label="Close" data-close>&times;</button>
+      <h3 id="reg-title">Register for Event</h3>
+      <form id="register-form" novalidate>
+        <div class="field">
+          <label for="reg-event">Event</label>
+          <input id="reg-event" name="event" type="text" readonly />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="reg-name">Name</label>
+            <input id="reg-name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" name="email" type="email" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="reg-phone">Phone</label>
+            <input id="reg-phone" name="phone" type="tel" required />
+          </div>
+          <div class="field">
+            <label for="reg-batch">Batch / Dept</label>
+            <input id="reg-batch" name="batch" type="text" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="button" class="btn" data-close>Cancel</button>
+        </div>
+        <p id="reg-success" class="form-success" role="status" aria-live="polite" hidden>Thank you! We have recorded your registration.</p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
